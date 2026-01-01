@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Surprise for Chotku! ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #ff4081; --secondary: #7c4dff; --bg: #fff0f5; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg); text-align: center; margin: 0; color: #444; touch-action: manipulation; overflow: hidden; }
+        .container { padding: 15px; max-width: 450px; margin: auto; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+        h1 { color: var(--primary); font-size: 22px; margin-bottom: 10px; }
+        canvas { background: #fff; border: 4px solid var(--primary); border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); display: block; margin: 10px auto; width: 100%; max-width: 280px; }
+        .hidden { display: none; }
+        
+        /* Welcome & Cards */
+        .card { background: white; padding: 25px; border-radius: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); margin: 10px; animation: slideIn 0.5s ease; overflow-y: auto; max-height: 85vh; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .start-btn { background: var(--primary); color: white; border: none; padding: 15px 30px; border-radius: 30px; font-weight: bold; font-size: 18px; cursor: pointer; margin-top: 20px; box-shadow: 0 4px 10px rgba(255, 64, 129, 0.3); }
+
+        /* Game Controls */
+        .btn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 160px; margin: 10px auto; }
+        .btn { background: var(--primary); color: white; border: none; padding: 12px; border-radius: 12px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 0 #c2185b; }
+        .catch-controls { display: flex; justify-content: center; gap: 30px; margin-top: 10px; }
+        .catch-btn { background: var(--secondary); width: 80px; height: 55px; border-radius: 15px; border: none; color: white; font-size: 24px; box-shadow: 0 4px 0 #5e35b1; }
+
+        /* Questions & Final */
+        .opt-btn { display: block; width: 100%; padding: 12px; margin: 10px 0; border: 2px solid var(--primary); background: none; border-radius: 12px; color: var(--primary); font-weight: 600; cursor: pointer; }
+        .opt-btn:hover { background: var(--primary); color: white; }
+        #final-msg { text-align: left; white-space: pre-wrap; font-size: 15px; line-height: 1.6; color: #333; padding: 10px; }
+        .score-txt { font-weight: bold; color: var(--primary); font-size: 17px; margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div id="welcome" class="card">
+        <h1>Hi Chotku! ❤️</h1>
+        <p style="font-size: 16px; line-height: 1.5;">Tumhare liye ek <b>Special Message</b> hai... <br><br>
+        Lekin usse dekhne ke liye tumhe ye games khelne honge aur jeetna hoga! <br><br>
+        Pura program (Games aur Website) <b>maine khud tumhare liye banaya hai.</b> ✍️💻<br><br>
+        Kya tum taiyar ho?</p>
+        <button class="start-btn" onclick="showStep('lvl1')">Haan, Start Karo! 🚀</button>
+    </div>
+
+    <div id="lvl1" class="hidden">
+        <h1>Level 1: Snake Game 🐍</h1>
+        <p class="score-txt">Score: <span id="snakeScore">0</span> / 5</p>
+        <canvas id="snakeCanvas" width="300" height="300"></canvas>
+        <div class="btn-grid">
+            <button class="btn" style="grid-column:2" onclick="setSnakeDir('UP')">↑</button>
+            <button class="btn" style="grid-column:1" onclick="setSnakeDir('LEFT')">←</button>
+            <button class="btn" style="grid-column:2" onclick="setSnakeDir('DOWN')">↓</button>
+            <button class="btn" style="grid-column:3" onclick="setSnakeDir('RIGHT')">→</button>
+        </div>
+    </div>
+
+    <div id="lvl2" class="hidden">
+        <h1>Level 2: Catch the Hearts ❤️</h1>
+        <p class="score-txt">Catch 10 Hearts: <span id="catchScore">0</span></p>
+        <canvas id="catchCanvas" width="300" height="320"></canvas>
+        <div class="catch-controls">
+            <button class="catch-btn" onclick="moveCatch('LEFT')">←</button>
+            <button class="catch-btn" onclick="moveCatch('RIGHT')">→</button>
+        </div>
+    </div>
+
+    <div id="q1" class="hidden card">
+        <h3>Sawal No. 1: 💍<br>Maine tumko ring kab pehnai thi?</h3>
+        <button class="opt-btn" onclick="alert('Galat! Yaad karo 😜')">15 August</button>
+        <button class="opt-btn" onclick="showStep('q2')">6 July</button>
+        <button class="opt-btn" onclick="alert('Nahi re! ❌')">20 October</button>
+    </div>
+
+    <div id="q2" class="hidden card">
+        <h3>Sawal No. 2: 🌧️<br>Hum barish wale din kab mile the?</h3>
+        <button class="opt-btn" onclick="showStep('final')">3 December</button>
+        <button class="opt-btn" onclick="alert('Bhul gayi? 🥺')">10 January</button>
+        <button class="opt-btn" onclick="alert('Nahi gandi bachi! 😂')">5 June</button>
+    </div>
+
+    <div id="final" class="hidden card">
+        <div id="final-msg">
+Happy new year chotku jada 🎉✨
+is naye saal me khus raho 😊🌸 or ache se raho 🤍🌿 or mere sath raho 🫂❤️
+or Allah kare ki tumari sari dua 🤲✨ puri ho
+or tum life me success ho jao 🌟🏆
+or bahot kamiyab ho jao 💪🌈
+or life me bahot khusiya aree 😄💖
+kyu ki ye nahi ise bhi jada deserve kerti ho 💎🥰
+
+or really sorry chotu 🥺
+mere gusse taw ke liye 🫂🫂🫂🫂
+
+ladai gussa to bs 5,10 min ya 3,4 ghante ke liye h ⏳😤
+pr hamara sath pyar hamesha ke liye h ♾️❤️
+
+or or sabse badi bat 🫶
+jo chis sab mujhe nahi samjh paye 🤍
+uske samjhne or wah dene ke liye bahot thanks 💐
+
+pagli 😜
+mai majak krta hu meri chotu Pagal h dimag nahi h ye wo pr nahi 🤍
+meri chotu mujhse bhi jada samjhdar or dimag h 🧠✨
+mujhse jada samjhti h chizo ko 👀💭
+or mera sath deti 🤝❤️
+
+last me sabke liye bahot jada wala thanks meri pagli 🫂 🫂 🫂 🫂 🫂 🫂 🫂 🫂 🫂
+
+I love you chotu bahot jada 😭❤️
+(tumse bhi jada 😌💞)
+
+🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂🫂
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentStep = 'welcome';
+    function showStep(id) {
+        ['welcome', 'lvl1', 'lvl2', 'q1', 'q2', 'final'].forEach(s => document.getElementById(s).classList.add('hidden'));
+        document.getElementById(id).classList.remove('hidden');
+        currentStep = id;
+        if(id === 'lvl1') runSnake();
+        if(id === 'lvl2') initCatchGame();
+    }
+
+    // --- SNAKE GAME ---
+    const sCanvas = document.getElementById("snakeCanvas");
+    const sCtx = sCanvas.getContext("2d");
+    let sScore = 0, sSnake = [{x:140, y:140}], sFood = {x:60, y:60}, sDir = 'RIGHT', nextSDir = 'RIGHT';
+
+    function setSnakeDir(d) { 
+        if(d==='UP' && sDir!=='DOWN') nextSDir='UP';
+        if(d==='DOWN' && sDir!=='UP') nextSDir='DOWN';
+        if(d==='LEFT' && sDir!=='RIGHT') nextSDir='LEFT';
+        if(d==='RIGHT' && sDir!=='LEFT') nextSDir='RIGHT';
+    }
+
+    function runSnake() {
+        setTimeout(() => {
+            if(currentStep !== 'lvl1') return;
+            if(sScore >= 5) { showStep('lvl2'); return; }
+            sDir = nextSDir;
+            let head = {...sSnake[0]};
+            if(sDir==='UP') head.y-=20; if(sDir==='DOWN') head.y+=20;
+            if(sDir==='LEFT') head.x-=20; if(sDir==='RIGHT') head.x+=20;
+            if(head.x<0) head.x=280; else if(head.x>280) head.x=0;
+            if(head.y<0) head.y=280; else if(head.y>280) head.y=0;
+            sSnake.unshift(head);
+            if(head.x===sFood.x && head.y===sFood.y) {
+                sScore++; document.getElementById('snakeScore').innerText = sScore;
+                sFood = {x: Math.floor(Math.random()*14)*20, y: Math.floor(Math.random()*14)*20};
+            } else sSnake.pop();
+            sCtx.fillStyle = "white"; sCtx.fillRect(0,0,300,300);
+            sCtx.fillStyle = "#ff4081"; sSnake.forEach(p => sCtx.fillRect(p.x, p.y, 18, 18));
+            sCtx.font = "16px Arial"; sCtx.fillText("🍎", sFood.x+2, sFood.y+15);
+            runSnake();
+        }, 150);
+    }
+
+    // --- CATCH HEARTS GAME ---
+    const cCanvas = document.getElementById("catchCanvas");
+    const cCtx = cCanvas.getContext("2d");
+    let cScore = 0, basketX = 120, hearts = [];
+
+    function moveCatch(dir) {
+        if(dir === 'LEFT' && basketX > 0) basketX -= 30;
+        if(dir === 'RIGHT' && basketX < 240) basketX += 30;
+    }
+
+    function initCatchGame() {
+        hearts = []; cScore = 0;
+        animateCatch();
+    }
+
+    function animateCatch() {
+        if(currentStep !== 'lvl2') return;
+        if(cScore >= 10) { showStep('q1'); return; }
+        cCtx.clearRect(0, 0, 300, 320);
+        cCtx.fillStyle = "#7c4dff"; cCtx.fillRect(basketX, 290, 60, 20); // Basket
+        if(Math.random() < 0.04) hearts.push({x: Math.random() * 270, y: 0});
+        hearts.forEach((h, i) => {
+            h.y += 4;
+            cCtx.font = "24px Arial"; cCtx.fillText("❤️", h.x, h.y);
+            if(h.y > 280 && h.y < 310 && h.x > basketX - 15 && h.x < basketX + 55) {
+                hearts.splice(i, 1); cScore++;
+                document.getElementById('catchScore').innerText = cScore;
+            }
+            if(h.y > 320) hearts.splice(i, 1);
+        });
+        requestAnimationFrame(animateCatch);
+    }
+</script>
+</body>
+</html>
+
+</body>
+
+</html>
